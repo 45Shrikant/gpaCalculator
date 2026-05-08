@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CGPA Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+
+        button {
+            margin: 10px;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Student CGPA Calculator</h2>
+
+<div id="subjects"></div>
+
+<button onclick="addSubject()">Add Subject</button>
+<button onclick="calculateCGPA()">Calculate CGPA</button>
+
+<h3 id="result"></h3>
+
+<script>
+function addSubject() {
+    const div = document.createElement("div");
+
+    div.innerHTML = `
+        <input type="number" placeholder="Grade (0-10)" class="grade">
+        <input type="number" placeholder="Credits" class="credit">
+    `;
+
+    document.getElementById("subjects").appendChild(div);
+}
+
+function calculateCGPA() {
+    const grades = document.querySelectorAll(".grade");
+    const credits = document.querySelectorAll(".credit");
+
+    let totalCredits = 0;
+    let totalPoints = 0;
+
+    for (let i = 0; i < grades.length; i++) {
+        let g = Number(grades[i].value);
+        let c = Number(credits[i].value);
+
+        totalCredits += c;
+        totalPoints += g * c;
+    }
+
+    let cgpa = (totalPoints / totalCredits).toFixed(2);
+
+    document.getElementById("result").innerText =
+        "Your CGPA: " + cgpa;
+}
+</script>
+
+</body>
+</html>
